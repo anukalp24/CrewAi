@@ -11,21 +11,49 @@
 # 6th:- evals
 # 7th:- rate limitin
 
-
-
+import litellm
+from urllib import response
 import warnings
 import logging
 import os
 from dotenv import load_dotenv
-
-
 load_dotenv()
+from litellm import completion , completion_cost
+from litellm.caching import Cache
+litellm.cache = Cache(type="disk")
+
+# # completion is a function provided by litellm its job is to send your prompt to the selected llm provider and returns the models response
+
+# groq_ai = completion(model="groq/openai/gpt-oss-120b" , messages=[{"role" : "user" , "content" : "Explain RAG in one sentence"}])
+# print(groq_ai.choices[0].message.content)
+
+# google_ai = completion(
+#     model="gemini/gemini-3.5-flash",
+#     messages=[{"role": "user", "content": "Explain RAG in one sentence"}]
+# )  
+# print(google_ai.choices[0].message.content)
 
 
-from litellm import completion
+# automatic fallbacks when one of the model providers  goes out or fail
 
-google_ai = completion(model="gemini/gemini-2.5-flash" , messages=[{"role" : "user" , "content" : "Explain RAG in one sentence"}])
-print(google_ai.choices[0].message.content)
-groq_ai = completion(model="groq/openai/gpt-oss-120b" , messages=[{"role" : "user" , "content" : "Explain RAG in one sentence"}])
-print(groq_ai[0].message.content)
+# this whole is litellm python sdk
+# The SDK runs inside your Python application. You don't need to start another server.
+response = completion(
+    model="groq/openai/gpt-oss-120b",
+    messages=[{"role" : "user" , "content" : "What is an LLm gateway"}],
+    fallbacks=[
+        "gemini/gemini-3.5-flash"
+    ]
+    ) 
+print("Cache hit:", response._hidden_params.get("cache_hit"))
+print(response.choices[0].message.content[:200]) # Python string slicing.
+
+# # cost tracking __ know where your money goes
+
+# cost = completion_cost(completion_response = response , custom_llm_provider="groq")
+# print(cost)
+
+
+# caching __ dont pay teice for the same question 
+
 

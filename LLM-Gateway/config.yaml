@@ -1,0 +1,33 @@
+
+model_list:
+  - model_name: crew-ai-model
+    litellm_params:
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+
+  - model_name: crew-ai-model
+    litellm_params:
+      model: gemini/gemini-3.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+
+litellm_settings:
+  drop_params: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+# model_name is the custom name alias you give to a model deployment inside litellm
+# it is basically a custom name you give to a group of deployments
+# we have two deployments here one is the gemini and other groq
+
+# YAML stands for YAML Ain't Markup Language
+# It's a human-readable data serialization language. In simple words, YAML is a format used to store structured configuration data.
+
+# You can think of it as a way of telling an application:
+# - What settings should it use?
+# - Which services should it connect to?
+# - Which models should it make available?
+# - What rules should it follow?

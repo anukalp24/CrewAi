@@ -5,7 +5,7 @@ load_dotenv()
 
 client = MongoClient(os.getenv("MONGODB_URI"))
 
-db = client["crew_ai"]
+db = client["CREW_AI"]
 
 users = db["users"] 
 chats = db["chats"]

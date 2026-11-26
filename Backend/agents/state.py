@@ -9,7 +9,4 @@ from langgraph.graph.message import add_messages
 # this is the state schema
 class CrewAi(TypedDict):
     messages: Annotated[list[AnyMessage] , add_messages]
-    routes: Literal["direct" , "deep_agent"]
-
-
-    # whats th ened fo givign scham to stategroah will it kalaos validatate 
+    routes: Literal["direct" , "deep_agent"] 

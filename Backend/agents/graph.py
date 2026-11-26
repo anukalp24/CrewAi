@@ -9,22 +9,16 @@
 
 from  fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel , Field , field_validator
 from langchain_core.messages import SystemMessage
 from datetime import date
 
 
 from langgraph.checkpoint.mongodb import MongoDBSaver
-from Backend.database.database import client
+from database.database import client
 # basemodel is a base class and pydantic is a validation model
-class ChatRequest(BaseModel):
-  question: str = Field(min_length=1 , max_length=10_000 , strict=True)
-  chat_id: str
+
 
 today = date.today().strftime("%B %d, %Y")
-
-
-
 from langgraph.prebuilt import ToolNode , tools_condition
 from langchain_groq import ChatGroq
 from langgraph.graph import START , END , StateGraph
@@ -38,9 +32,6 @@ from langchain_core.messages import AIMessage
 llm = ChatGroq(model="openai/gpt-oss-120b")
 from agents.deep_agent import supervisor
 builder = StateGraph(CrewAi)
-
-
-
 # The add_messages reducer works like this:
 # 1. If a message has no ID, add_messages assigns it a new unique ID.
 # 2. If a message already has an ID, it keeps that ID.
@@ -82,7 +73,8 @@ builder.add_edge("deep_agent" , END)
 checkpointer = MongoDBSaver(client=client , db_name="CREW_AI")
 graph = builder.compile(checkpointer=checkpointer)
 
-def Chat_function(request : ChatRequest):
+
+def Chat_function(request , title):
  question = request.question
  chat_id = request.chat_id
  try:
@@ -90,13 +82,17 @@ def Chat_function(request : ChatRequest):
   #  after state update this invoke will return the full latest state
    return JSONResponse(
             status_code=200,
-            content=jsonable_encoder({"data": result["messages"]})
+            content=jsonable_encoder({"data": result["messages"] , "title" : title})
         )
- 
 
+ 
  except Exception as error:
     # return JSONResponse(status_code=500 , content= jsonable_encoder({"data" : result["messages"]}))
     print(error)
     return JSONResponse(status_code=500 , content= {"data" : "Internal server error"})
 
 #  MongoDBSaver is a LangGraph checkpointer that saves graph-state checkpoints directly to MongoDB as the graph executes.
+
+
+
+

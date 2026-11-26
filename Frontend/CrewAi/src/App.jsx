@@ -1,4 +1,5 @@
 import React from "react";
+import { useContext } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./Components/Navbar/Navbar.jsx";
 import Main from "./Components/Main/Main.jsx";
@@ -9,6 +10,8 @@ import About from "./Components/Pages/About/About.jsx";
 import MCP from "./Components/Pages/MCP/Mcp.jsx";
 
 const App = () => {
+
+  
   return (
     <div className="app">
 
