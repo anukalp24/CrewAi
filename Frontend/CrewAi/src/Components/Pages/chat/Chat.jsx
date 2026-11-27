@@ -15,7 +15,7 @@ const [title, settitle] = useState("")
   }
 
   const handleadd = async () => {
-
+    setChat("")
     try {
       if (!Chat) {
         return seterror("Message is required")
@@ -26,6 +26,7 @@ const [title, settitle] = useState("")
         // "do nothing"
       }
 
+      
       else{
         localStorage.setItem("chatId", crypto.randomUUID())
       }

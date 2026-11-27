@@ -3,7 +3,7 @@ from database.database import chats
 from langchain_groq import ChatGroq
 from fastapi.responses import JSONResponse
 from langchain_core.messages import SystemMessage , HumanMessage
-title_llm = ChatGroq(model="openai/gpt-oss-120b")
+from services.llm import llm 
 from pydantic import BaseModel , Field , field_validator
 
 class chat_title(BaseModel):
@@ -11,7 +11,6 @@ class chat_title(BaseModel):
    chat_id : str
 # check whether this chat already exist and have the title
 # we can skip writing chat_title here cause alreay imported in the route and is validated so we can directly do like this perfect.
-
 
 def title_decider(request):
     question = request.question
@@ -24,7 +23,7 @@ def title_decider(request):
         if  existing_chat:
          return existing_chat["title"]
         def title_generator(question : str):
-           result = title_llm.invoke([SystemMessage(content="""You are a chat title generator.
+           result = llm.invoke([SystemMessage(content="""You are a chat title generator.
            
            Generate a short, meaningful title based on the user's first message.
            Rules:

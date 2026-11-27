@@ -1,14 +1,13 @@
 
-from langchain_groq import ChatGroq
 from deepagents import create_deep_agent
 from agents.subagents.web_search import research_agent
 from agents.subagents.Review import review_agent
 from agents.subagents.coding_agent import coding_agent
 from datetime import date
-
+from services.llm import llm
 today = date.today().strftime("%B %d, %Y")
 
-llm = ChatGroq(model="openai/gpt-oss-120b")
+
 
 agent = create_deep_agent(
     model=llm,

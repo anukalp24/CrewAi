@@ -5,22 +5,46 @@ model_list:
       model: groq/openai/gpt-oss-120b
       api_key: os.environ/GROQ_API_KEY
 
-  - model_name: crew-ai-model
+  - model_name: crew-ai-fallback
     litellm_params:
       model: gemini/gemini-3.5-flash
       api_key: os.environ/GEMINI_API_KEY
 
 router_settings:
-  routing_strategy: simple-shuffle
   num_retries: 2
+  fallbacks:
+   - crew-ai-model : ["crew-ai-fallback"]
 
 litellm_settings:
   drop_params: true
+  cache: true
+  cache_params:
+   type: local
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
 
+  
+# important:-
+# litellm --config config.yaml --port 4000
+
+
+# This command tells LiteLLM to:
+# 1. Read config.yaml.
+# 2. Register both deployments under the alias crew-ai-model.
+# 3. Read the Groq and Gemini API keys from environment variables.
+# 4. Apply the simple-shuffle routing strategy.
+# 5. Configure 2 retries.
+# 6. Enable drop_params.
+# 7. Protect the proxy using LITELLM_MASTER_KEY.
+# 8. Start the API server on port 4000.
+
+
+
+
+
 # model_name is the custom name alias you give to a model deployment inside litellm
 # it is basically a custom name you give to a group of deployments
+
 # we have two deployments here one is the gemini and other groq
 
 # YAML stands for YAML Ain't Markup Language

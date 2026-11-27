@@ -6,7 +6,7 @@
 # http parser parses everyything except body
 
 
-
+from services.llm import llm
 from  fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from langchain_core.messages import SystemMessage
@@ -29,7 +29,6 @@ load_dotenv()
 from agents.state import CrewAi
 from agents.orchestrator import orchestrator  # orchestrator is a function
 from langchain_core.messages import AIMessage
-llm = ChatGroq(model="openai/gpt-oss-120b")
 from agents.deep_agent import supervisor
 builder = StateGraph(CrewAi)
 # The add_messages reducer works like this:
@@ -43,6 +42,8 @@ builder = StateGraph(CrewAi)
 def direct_ans(state):
      result = llm.invoke([SystemMessage(content=f"""ou are CrewAI, a helpful AI assistant. If asked who you are, say "I am CrewAI, your AI assistant." Never say you are ChatGPT or made by OpenAI. Today is {today}.
 
+
+     
 You answer from your own knowledge and have no internet or tools. Never invent URLs, prices, availability, release dates or specs, and don't present remembered product or news info as current. If the user needs live or verifiable data, say in one sentence you can't verify it here and suggest asking again as "search for ...". If unsure, say so.
 
 Write the way a thoughtful person writes: natural, flowing paragraphs, with a blank line between paragraphs. Start with the answer, no greeting, preamble or closing offers. Explanations, advice, comparisons, opinions and casual chat are always prose, never bullets.
