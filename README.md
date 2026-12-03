@@ -1,10 +1,10 @@
-# CrewAI
+# Phronesis
 
 ### An intelligent AI assistant powered by multi-agent orchestration.
 
-CrewAI is an AI-powered assistant designed to handle everything from everyday questions to complex, multi-step tasks. It combines intelligent request routing with a specialized multi-agent system to deliver responses efficiently while avoiding unnecessary agent execution.
+Phronesis is an AI-powered assistant designed to handle everything from everyday questions to complex, multi-step tasks. It combines intelligent request routing with a specialized multi-agent system to deliver responses efficiently while avoiding unnecessary agent execution.
 
-Built with LangGraph, Deep Agents, and LiteLLM Proxy, CrewAI brings together agent orchestration, specialized task delegation, centralized LLM management, and persistent conversations in a unified application.
+Built with LangGraph, Deep Agents, and LiteLLM Proxy, Phronesis brings together agent orchestration, specialized task delegation, centralized LLM management, and persistent conversations in a unified application.
 
 ---
 
@@ -12,7 +12,7 @@ Built with LangGraph, Deep Agents, and LiteLLM Proxy, CrewAI brings together age
 
 Not every user request requires a team of AI agents. A simple question should receive a direct answer, while a task involving research, coding, or multiple stages of execution may require a more sophisticated workflow.
 
-CrewAI addresses this through a two-level orchestration architecture:
+Phronesis addresses this through a two-level orchestration architecture:
 
 - **Intelligent Orchestration:** An outer LangGraph workflow analyzes incoming requests and determines the appropriate execution path.
 - **Specialized Multi-Agent Execution:** A Deep Agents supervisor coordinates specialized agents when a task requires deeper execution.
@@ -30,7 +30,7 @@ An orchestrator powered by structured LLM output analyzes user requests and sele
 
 ### Multi-Agent Collaboration
 
-For tasks requiring deeper execution, CrewAI uses a supervisor-based architecture powered by Deep Agents.
+For tasks requiring deeper execution, Phronesis uses a supervisor-based architecture powered by Deep Agents.
 
 The supervisor coordinates specialized agents:
 
@@ -42,7 +42,7 @@ Each agent has a specialized responsibility, while the supervisor coordinates th
 
 ### Centralized LLM Infrastructure
 
-CrewAI integrates LiteLLM Proxy as a centralized gateway for model access.
+Phronesis integrates LiteLLM Proxy as a centralized gateway for model access.
 
 Rather than configuring individual agents to communicate directly with different model providers, the application uses a shared LLM client connected to the proxy.
 
@@ -62,7 +62,7 @@ This adds another layer of resilience to LLM communication.
 
 ### Persistent Conversations
 
-CrewAI uses MongoDB with LangGraph checkpointing to maintain conversation state.
+Phronesis uses MongoDB with LangGraph checkpointing to maintain conversation state.
 
 Each conversation is associated with a unique thread ID, allowing the application to maintain separate chat histories and resume conversations using their stored state.
 
@@ -74,7 +74,7 @@ The research workflow integrates web search capabilities through Tavily, allowin
 
 ## System Architecture
 
-CrewAI follows a two-level orchestration design.
+Phronesis follows a two-level orchestration design.
 
 ```mermaid
 flowchart TD
@@ -134,7 +134,7 @@ flowchart TD
 
 ## Engineering Approach
 
-CrewAI is built around a few important architectural decisions:
+Phronesis is built around a few important architectural decisions:
 
 **Separation of Concerns**
 
@@ -168,7 +168,7 @@ MongoDB checkpointing allows conversations to retain their state across requests
 
 ## Roadmap
 
-CrewAI is continuously evolving, with plans to expand its capabilities and strengthen its agentic infrastructure.
+Phronesis is continuously evolving, with plans to expand its capabilities and strengthen its agentic infrastructure.
 
 - **MCP Server Integration:** Implement Model Context Protocol (MCP) servers to establish standardized connections between agents and external tools, services, and data sources.
 - **Agentic RAG:** Introduce an Agentic Retrieval-Augmented Generation pipeline that enables agents to retrieve relevant information, evaluate retrieved context, and refine retrieval strategies based on the task.
@@ -183,9 +183,3 @@ CrewAI is continuously evolving, with plans to expand its capabilities and stren
 **Anukalp Agarwal**
 
 [GitHub](https://github.com/anukalp24)
-
----
-
-<p align="center">
-  Built to explore and engineer practical agentic AI systems.
-</p>
