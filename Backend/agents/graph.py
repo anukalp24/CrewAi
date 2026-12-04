@@ -83,17 +83,11 @@ def Chat_function(request , title):
   #  after state update this invoke will return the full latest state
    return JSONResponse(
             status_code=200,
-            content=jsonable_encoder({"data": result["messages"] , "title" : title})
+            content=jsonable_encoder({"data": result["messages"] , "title" : title}) 
         )
-
- 
  except Exception as error:
     # return JSONResponse(status_code=500 , content= jsonable_encoder({"data" : result["messages"]}))
     print(error)
     return JSONResponse(status_code=500 , content= {"data" : "Internal server error"})
 
-#  MongoDBSaver is a LangGraph checkpointer that saves graph-state checkpoints directly to MongoDB as the graph executes.
-
-
-
-
+#  MongoDBSaver is a LangGraph checkpointer that saves graph-state checkpoints directly to MongoDB as the graph executes

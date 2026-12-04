@@ -1,359 +1,271 @@
-/* ========================================
-   CREWLY — ABOUT PAGE
-======================================== */
 
 .about-page {
+  width: 100%;
   min-height: 100vh;
-  background: #07090d;
-  color: #f5f7fb;
+  padding: 80px 9% 100px;
+  box-sizing: border-box;
+  color: #e8edf7;
+  background: #080d17;
+  overflow: hidden;
 }
 
-/* ========================================
-   HERO
-======================================== */
+/* HERO */
 
 .about-hero {
-  width: min(1000px, calc(100% - 40px));
-  margin: 0 auto;
-
-  padding: 125px 0 105px;
-
-  position: relative;
+  max-width: 950px;
+  margin: 35px auto 150px;
+  text-align: center;
 }
 
-.about-hero::before {
-  content: "";
-
-  position: absolute;
-
-  top: 40px;
-  left: -120px;
-
-  width: 320px;
-  height: 320px;
-
-  border-radius: 50%;
-
-  background: rgba(70, 110, 220, 0.08);
-
-  filter: blur(100px);
-
-  pointer-events: none;
+.page-eyebrow {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #729aff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 
 .about-hero h1 {
-  position: relative;
-
-  max-width: 850px;
-
-  margin-top: 22px;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(48px, 7vw, 78px);
-  line-height: 1.02;
-
+  margin: 0;
+  color: #f4f6fc;
+  font-size: clamp(42px, 6vw, 76px);
   font-weight: 700;
-  letter-spacing: -0.06em;
-
-  color: #f5f7fb;
+  line-height: 1.12;
+  letter-spacing: -3px;
 }
 
 .about-hero h1 span {
   display: block;
-
-  color: #788496;
+  color: #7198ff;
 }
 
 .about-hero p {
-  position: relative;
-
-  max-width: 650px;
-
-  margin-top: 26px;
-
-  color: #858f9f;
-
-  font-size: 15px;
-  line-height: 1.8;
+  max-width: 720px;
+  margin: 30px auto 0;
+  color: #929db0;
+  font-size: 16px;
+  line-height: 1.9;
 }
 
-/* ========================================
-   STORY
-======================================== */
+/* COMMON SECTION LABEL */
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #8190a8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-label span:first-child {
+  color: #729aff;
+}
+
+/* STORY */
 
 .about-story {
-  width: min(1120px, calc(100% - 40px));
-
-  margin: 0 auto;
-  padding: 78px 0;
-
   display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 70px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 60px;
+  padding: 70px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .about-story-content {
-  max-width: 760px;
+  max-width: 720px;
 }
 
 .about-story-content h2 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.05;
-
-  font-weight: 600;
-  letter-spacing: -0.05em;
-
-  color: #eef2f7;
+  margin: 0 0 35px;
+  color: #f2f5fc;
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
 }
 
 .about-story-content p {
-  max-width: 680px;
-
-  margin-top: 22px;
-
-  color: #7d8797;
-
-  font-size: 14px;
-  line-height: 1.85;
+  margin: 0 0 20px;
+  color: #929db0;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-/* ========================================
-   PRINCIPLES
-======================================== */
+/* PRINCIPLES */
 
 .about-principles {
-  width: min(1120px, calc(100% - 40px));
-
-  margin: 0 auto;
-  padding: 78px 0;
-
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 70px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 110px 0;
 }
 
 .principles-grid {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
-  gap: 12px;
+  gap: 18px;
+  margin-top: 55px;
 }
 
 .principles-grid article {
-  position: relative;
+  min-height: 205px;
+  padding: 30px;
+  box-sizing: border-box;
 
-  min-height: 245px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 37, 61, 0.65),
+    rgba(13, 20, 34, 0.7)
+  );
 
-  padding: 24px;
-
-  overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: 17px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.035),
-      rgba(255, 255, 255, 0.012)
-    );
+  border: 1px solid rgba(130, 158, 210, 0.12);
+  border-radius: 13px;
 
   transition:
-    transform 0.3s cubic-bezier(.2,.7,.2,1),
-    border-color 0.3s ease,
-    background 0.3s ease;
-}
-
-.principles-grid article::after {
-  content: "";
-
-  position: absolute;
-
-  width: 120px;
-  height: 120px;
-
-  top: -70px;
-  right: -70px;
-
-  border-radius: 50%;
-
-  background: rgba(91, 140, 255, 0.08);
-
-  filter: blur(35px);
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .principles-grid article:hover {
   transform: translateY(-5px);
+  border-color: rgba(105, 148, 255, 0.4);
 
-  border-color: rgba(91, 140, 255, 0.28);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(91, 140, 255, 0.055),
-      rgba(255, 255, 255, 0.015)
-    );
-}
-
-.principles-grid article:hover::after {
-  opacity: 1;
+  background: linear-gradient(
+    145deg,
+    rgba(29, 48, 82, 0.8),
+    rgba(14, 23, 40, 0.9)
+  );
 }
 
 .principles-grid article > span {
-  color: #5f6b7d;
-
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  color: #7198ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .principles-grid h3 {
-  position: relative;
-  z-index: 1;
-
-  margin-top: 55px;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 19px;
-  line-height: 1.2;
-
+  margin: 24px 0 13px;
+  color: #eaf0fc;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.025em;
-
-  color: #edf1f7;
 }
 
 .principles-grid p {
-  position: relative;
-  z-index: 1;
-
-  margin-top: 11px;
-
-  color: #778293;
-
-  font-size: 12px;
-  line-height: 1.7;
+  margin: 0;
+  color: #929db0;
+  font-size: 13px;
+  line-height: 1.85;
 }
 
-/* ========================================
-   CLOSING
-======================================== */
+/* CLOSING */
 
 .about-closing {
-  width: min(1120px, calc(100% - 40px));
-
-  margin: 0 auto;
-
-  padding: 115px 0 145px;
-
+  position: relative;
+  padding: 100px 25px;
   text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(49, 91, 180, 0.18),
+    transparent 70%
+  );
 
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.about-closing p {
-  color: #667184;
-
-  font-size: 10px;
+.about-closing > p {
+  margin-bottom: 25px;
+  color: #729aff;
+  font-size: 11px;
   font-weight: 700;
-
-  letter-spacing: 0.17em;
+  letter-spacing: 3px;
 }
 
 .about-closing h2 {
-  margin-top: 22px;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(42px, 6vw, 68px);
-  line-height: 1;
-
-  font-weight: 600;
-  letter-spacing: -0.055em;
-
-  color: #f2f5f9;
+  margin: 0;
+  color: #f3f6ff;
+  font-size: clamp(38px, 5.5vw, 65px);
+  line-height: 1.2;
+  letter-spacing: -2px;
 }
 
-/* ========================================
-   TABLET
-======================================== */
+.about-closing > span {
+  display: block;
+  margin-top: 25px;
+  color: #929db0;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
 
-@media (max-width: 800px) {
-  .about-hero {
-    padding: 90px 0 75px;
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .about-page {
+    padding: 65px 6% 80px;
   }
 
-  .about-story,
-  .about-principles {
+  .about-story {
     grid-template-columns: 1fr;
     gap: 35px;
   }
 
   .principles-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .principles-grid article {
-    min-height: auto;
-  }
-
-  .principles-grid h3 {
-    margin-top: 35px;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ========================================
-   MOBILE
-======================================== */
-
 @media (max-width: 600px) {
-  .about-hero,
-  .about-story,
-  .about-principles,
-  .about-closing {
-    width: calc(100% - 32px);
+  .about-page {
+    padding: 50px 22px 65px;
+  }
+
+  .about-hero {
+    margin: 25px auto 100px;
   }
 
   .about-hero h1 {
-    font-size: clamp(42px, 11vw, 60px);
+    letter-spacing: -1.8px;
   }
 
   .about-hero p {
     font-size: 14px;
   }
 
-  .about-story-content h2 {
-    font-size: 38px;
-  }
-
-  .about-closing {
-    padding: 90px 0 110px;
-  }
-}
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
-
-@media (max-width: 400px) {
-  .about-hero {
-    padding-top: 70px;
-  }
-
-  .about-hero h1 {
-    font-size: 40px;
+  .about-story {
+    padding: 55px 0;
   }
 
   .about-story-content h2 {
     font-size: 34px;
+  }
+
+  .about-story-content p {
+    font-size: 14px;
+  }
+
+  .about-principles {
+    padding: 75px 0;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 35px;
+  }
+
+  .principles-grid article {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .about-closing {
+    padding: 75px 10px;
+  }
+
+  .about-closing h2 {
+    font-size: 38px;
+    letter-spacing: -1px;
   }
 }

@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import "./Auth.css";
 import banner from "../../../assets/CrewAi_auth_banner.png";
-
+import { useNavigate } from "react-router-dom";
 const Auth = () => {
+  const navigate = useNavigate()
   const [IsSignup, setIsSignup] = useState(true);
-
+const [loader, setloader] = useState(false)
 const [data, setdata] = useState({
 name: "",
 email: "",
@@ -13,16 +14,16 @@ password: ""
 
 const [error, seterror] = useState("")
 
-
-
-
   const handleAuth = async (e)=>{
 
+    try {
+      setloader(true)
     e.preventDefault()
 seterror("")
 const passwordRegex =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^_+-])[A-Za-z\d@$!%*?&#^_+-]{8,}$/;
 
+  localStorage.setItem("email" , data.email)
 
     if(IsSignup){
 
@@ -32,11 +33,23 @@ const passwordRegex =
           return seterror("Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.")
         }
       }
-const req = await fetch("http://127.0.0.1:8000/signin" , {
+const req = await fetch("http://localhost:8000/signin" , {
   headers: { "Content-Type": "application/json" },
 method: "POST",
 body: JSON.stringify(data)
       })
+
+      const res = await req.json()
+
+      if(req.ok){
+        navigate("/email-verification")
+      }
+
+
+      else{
+        seterror(res.message)
+
+      }
       
 
 
@@ -45,17 +58,39 @@ body: JSON.stringify(data)
     }
 
 
-
     else{
-      const req = await fetch("http://127.0.0.1:8000/login" , {
+      const req = await fetch("http://localhost:8000/login" , {
   headers: { "Content-Type": "application/json" },
 method: "POST",
 body: JSON.stringify(data)
     })
+    
+const res = await req.json()
+if(req.ok){
+        navigate("/")
+      }
+      else{
+        seterror(res.message)
 
+      }
 
     
   }
+    } catch (error) {
+      seterror(error.message)
+      
+    }
+
+
+    finally{
+      setdata({
+  name: "",
+  email: "",
+  password: ""
+})
+      setloader(false)
+    }
+
   }
 
 
@@ -120,6 +155,7 @@ body: JSON.stringify(data)
                 </label>
 
                 <input name="name"  onChange={handlechange}
+                value={data.name}
                   id="signup-name"
                   type="text"
                   placeholder="Your name"
@@ -137,6 +173,7 @@ body: JSON.stringify(data)
                 </label>
 
                 <input name="email" onChange={handlechange}
+                value={data.email}
                   id="signup-email"
                   type="email"
                   placeholder="you@example.com"
@@ -154,6 +191,7 @@ body: JSON.stringify(data)
                 </label>
 
                 <input name="password" onChange={handlechange}
+                value={data.password}
                   id="signup-password"
                   type="password"
                   placeholder="Create a password"
@@ -162,8 +200,8 @@ body: JSON.stringify(data)
                 />
 
                 {error && (
-                  <p>{error}</p>
-                )}
+  <p className="error-message">{error}</p>
+)}
 
 
               </div>
@@ -173,32 +211,23 @@ body: JSON.stringify(data)
                 type="submit"
                 className="auth-submit"
               >
-                Create account
+
+                {loader? (
+                  <div className="loader"></div>
+                ) : (
+<>
+                  Create account
+</>
+                )}
                 <span>→</span>
               </button>
 
             </form>
-
-
-            <div className="auth-divider">
-              <span>OR</span>
-            </div>
-
-
-            <button
-              type="button"
-              className="auth-github"
-            >
-              <span className="auth-github-icon">◉</span>
-              Continue with GitHub
-            </button>
-
-
             <p className="auth-switch">
               Already have an account?
 
               <a
-                onClick={(e)=> {setIsSignup(false) ; setdata({}) ; e.preventDefault()}}
+                onClick={(e)=> {setIsSignup(false) ; setdata({}) ; setloader(false) ;  e.preventDefault()}}
               >
                 {" "}Log in
               </a>
@@ -235,6 +264,7 @@ body: JSON.stringify(data)
                 </label>
 
                 <input name="email" onChange={handlechange}
+                value={data.email}
                   id="login-email"
                   type="email"
                   placeholder="you@example.com"
@@ -260,6 +290,7 @@ body: JSON.stringify(data)
                 </div>
 
                 <input name="password" onChange={handlechange}
+                value={data.password}
                   id="login-password"
                   type="password"
                   placeholder="Enter your password"
@@ -268,8 +299,8 @@ body: JSON.stringify(data)
                 />
 
                 {error && (
-                  <p>{error}</p>
-                )}
+  <p className="error-message">{error}</p>
+)}
 
               </div>
 
@@ -278,27 +309,19 @@ body: JSON.stringify(data)
                 type="submit"
                 className="auth-submit"
               >
-                Log in
+
+                {loader? (
+                  <div className="loader"></div>
+                ) : (
+<>
+Log in
+                 
+</>
+                )}
                 <span>→</span>
               </button>
 
             </form>
-
-
-            <div className="auth-divider">
-              <span>OR</span>
-            </div>
-
-
-            <button
-              type="button"
-              className="auth-github"
-            >
-              <span className="auth-github-icon">◉</span>
-              Continue with GitHub
-            </button>
-
-
             <p className="auth-switch">
               Don't have an account?
 

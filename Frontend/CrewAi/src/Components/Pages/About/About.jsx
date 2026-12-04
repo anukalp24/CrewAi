@@ -1,5 +1,7 @@
+
 import React from "react";
-import "./About.css"
+import "./About.css";
+
 const About = () => {
   return (
     <main className="about-page">
@@ -7,14 +9,15 @@ const About = () => {
         <span className="page-eyebrow">ABOUT CREWLY</span>
 
         <h1>
-          AI systems built to
-          <span> do the work.</span>
+          Beyond AI conversations.
+          <span> Into execution.</span>
         </h1>
 
         <p>
-          Crewly is an AI engineering platform designed to coordinate
-          specialized agents, tools, and knowledge into workflows that can
-          handle complex work from start to finish.
+          Crewly is an agentic AI platform built to turn complex objectives
+          into coordinated workflows. It brings together intelligent agents,
+          tools, memory, and knowledge to move beyond simple responses and
+          toward meaningful execution.
         </p>
       </section>
 
@@ -26,21 +29,29 @@ const About = () => {
 
         <div className="about-story-content">
           <h2>
-            From asking AI questions
+            Don't just ask AI.
             <br />
-            to giving AI work.
+            Put it to work.
           </h2>
 
           <p>
-            Most AI interfaces are built around conversations. You ask a
-            question, receive an answer, and continue from there.
+            Traditional AI interactions are built around prompts and
+            responses. You ask a question, receive an answer, and decide
+            what to do next.
           </p>
 
           <p>
-            Crewly takes a different approach. Give the system a complex
-            objective and let an orchestrator break it down, delegate work to
-            specialized agents, use connected tools, review the results, and
-            bring everything together.
+            Crewly introduces a different way of working. Give it an
+            objective, and its orchestrator can break the task into smaller
+            steps, delegate responsibilities to specialized agents,
+            coordinate tool usage, and combine their results into a
+            meaningful outcome.
+          </p>
+
+          <p>
+            Instead of relying on a single AI model for every task,
+            Crewly brings multiple capabilities together through a
+            coordinated agentic workflow.
           </p>
         </div>
       </section>
@@ -48,48 +59,84 @@ const About = () => {
       <section className="about-principles">
         <div className="section-label">
           <span>02</span>
-          <span>WHAT WE BELIEVE</span>
+          <span>THE CORE PRINCIPLES</span>
         </div>
 
         <div className="principles-grid">
           <article>
             <span>01</span>
-            <h3>Execution over conversation</h3>
+            <h3>Intelligent orchestration</h3>
             <p>
-              AI should be capable of completing meaningful workflows, not
-              just generating another response.
+              An orchestrator understands the objective, plans the
+              workflow, delegates tasks, and coordinates the agents
+              involved in completing it.
             </p>
           </article>
 
           <article>
             <span>02</span>
-            <h3>Specialization matters</h3>
+            <h3>Specialized agents</h3>
             <p>
-              Different tasks require different capabilities. Specialized
-              agents can work together instead of forcing one model to do
-              everything.
+              Different agents can focus on different responsibilities,
+              bringing specialized capabilities together to solve
+              problems more effectively.
             </p>
           </article>
 
           <article>
             <span>03</span>
-            <h3>Tools make AI useful</h3>
+            <h3>Knowledge and memory</h3>
             <p>
-              Real work requires access to code, documents, systems, data,
-              and external tools.
+              With retrieval-augmented generation and contextual memory,
+              AI systems can work with relevant information instead of
+              relying only on their general knowledge.
+            </p>
+          </article>
+
+          <article>
+            <span>04</span>
+            <h3>Tools and execution</h3>
+            <p>
+              Agents can interact with connected tools and services
+              to perform operations, retrieve information, and
+              move workflows forward.
+            </p>
+          </article>
+
+          <article>
+            <span>05</span>
+            <h3>Coordinated workflows</h3>
+            <p>
+              Complex objectives can be divided into manageable steps,
+              with agents collaborating and passing results throughout
+              the workflow.
+            </p>
+          </article>
+
+          <article>
+            <span>06</span>
+            <h3>Beyond a single model</h3>
+            <p>
+              Multiple models and capabilities can be coordinated
+              through a unified system, making workflows more flexible
+              and adaptable.
             </p>
           </article>
         </div>
       </section>
 
       <section className="about-closing">
-        <p>THE FUTURE OF AI WORK</p>
+        <p>THE NEXT STEP IN AI</p>
 
         <h2>
-          One goal.
+          Think beyond prompts.
           <br />
-          An entire crew.
+          Build with agents.
         </h2>
+
+        <span>
+          One objective. Multiple agents. A coordinated system.
+        </span>
       </section>
     </main>
   );

@@ -8,11 +8,39 @@ const Chat = () => {
   const [error, seterror] = useState(null)
   const [loader, setloader] = useState(false)
   const [data, setdata] = useState([])
-const [title, settitle] = useState("")
+const [message, setmessage] = useState("")
+
+const [title, settitle] = useState([])
   
+
+useEffect(() => {
+  const getTitles = async()=>{
+    const req = await fetch(`http://localhost:8000/titles` , {
+      method: "GET",
+      credentials : "include"
+    })
+
+    
+    const res = await req.json()
+  if(req.ok){
+    settitle(res.chat) 
+
+  }
+
+  else{
+    setmessage(res.message)
+  }
+  }
+  getTitles()
+
+}, [])
+
+
   const handlechange = (e) => {
     setChat(e.target.value)
   }
+
+
 
   const handleadd = async () => {
     setChat("")
@@ -26,29 +54,33 @@ const [title, settitle] = useState("")
         // "do nothing"
       }
 
-      
+
       else{
         localStorage.setItem("chatId", crypto.randomUUID())
       }
-      const req = await fetch(`http://127.0.0.1:8000/chat`, {
+      const req = await fetch(`http://localhost:8000/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question: Chat,
           chat_id: localStorage.getItem("chatId")
-        })
+        }),
+        credentials: "include"
       })
 
       const result = await req.json()
 
       if (req.ok) {
         setdata(result.data)
-        settitle(result.title)
+        // backend retrunign a string title
+        if(result.title){
+          settitle([ ...title , result.title])
+        }
 
       } else {
         seterror(result.data)
       }
-
+                         
     } catch (error) {
       console.log(error + "hii")
       seterror(error)
@@ -58,6 +90,22 @@ const [title, settitle] = useState("")
       setloader(false)
     }
   }
+
+   const newChat =()=>{
+    setdata([])
+    setmessage("");
+    seterror(null);
+
+    localStorage.setItem("chatId", crypto.randomUUID())
+
+   }
+
+
+   const getchats = async(id)=>{
+
+    const req = await fetch()
+    
+   }
 
   return (
     <div className="chat-app">
@@ -79,7 +127,7 @@ const [title, settitle] = useState("")
 
       
         <div className="sidebar-actions">
-          <button className="new-chat-button">
+          <button onClick={newChat} className="new-chat-button">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M12 5v14M5 12h14" />
             </svg>
@@ -88,12 +136,25 @@ const [title, settitle] = useState("")
 
       
         </div>
-{/* what will happen now will the name will appear?? */}
-        <div className="history-container">
-          <p className="sidebar-label">YOUR CHATS</p>
-          {title}
-          {/* Chat history will be rendered here later. */}
+
+
+<div className="history-container">
+  <p className="sidebar-label">YOUR CHATS</p>
+
+  <div className="chat-list">
+    {title.length > 0 ? (
+      title.map((val) => (
+        <div onClick={()=>getchats(val.chat_id)} className="chat-item" key={val.chat_id}>
+          <span className="chat-icon"> <i className="fa-regular fa-message"></i> </span>
+          <span className="chat-title">{val.title}</span>
         </div>
+      ))
+    ) : (
+      <p className="empty-chats">{message}</p>
+    )}
+
+  </div>
+</div>
 
         <div className="sidebar-bottom">
           <div className="sidebar-divider" />
@@ -110,13 +171,9 @@ const [title, settitle] = useState("")
             <div className="profile-avatar">U</div>
             <div className="profile-info">
               <span className="profile-name">Your account</span>
-              <span className="profile-plan">CrewAi workspace</span>
+              
             </div>
-            <svg className="profile-menu" viewBox="0 0 24 24" fill="none">
-              <circle cx="5" cy="12" r="1" />
-              <circle cx="12" cy="12" r="1" />
-              <circle cx="19" cy="12" r="1" />
-            </svg>
+            
           </button>
         </div>
       </aside>
@@ -124,28 +181,7 @@ const [title, settitle] = useState("")
       {/* Main Chat */}
       <main className="chat-main">
 
-        <header className="chat-topbar">
-          <div className="mobile-brand">
-            <span className="brand-mark">C</span>
-            <span>Crew<span className="brand-accent">Ai</span></span>
-          </div>
-
-          <button className="model-selector">
-            <span className="model-status" />
-            CrewAi
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="m7 10 5 5 5-5" />
-            </svg>
-          </button>
-
-          <button className="share-button">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 15V3m-5 5 5-5 5 5" />
-              <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-            </svg>
-            <span>Share</span>
-          </button>
-        </header>
+       
 
         <section className="chat-content">
 

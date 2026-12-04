@@ -1,6 +1,6 @@
 
  
-from Backend.database.database import users
+from database.database import users
 import re
 import os
 import jwt
@@ -30,8 +30,7 @@ async def login (data: Login):
  
   if exist["isVerified"] == False:
    return JSONResponse(status_code=400 , content={"message" : "user not verified"})
- 
-
+  
 # token
   accessToken = jwt.encode(
 {"id": str(exist["_id"]),
@@ -75,7 +74,7 @@ async def login (data: Login):
 
   response.set_cookie(
  key="refreshToken",
- value=refreshToken,
+   value=refreshToken,
     httponly=True,
      secure=True,
      samesite="none",

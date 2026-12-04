@@ -1,8 +1,11 @@
 import React from "react";
 import "./Main.css";
-
+import { useNavigate } from "react-router-dom";
+import Navbar from "../Navbar/Navbar";
 const Main = () => {
+  const navigate = useNavigate()
   return (
+    <>
     <main className="main">
 
       {/* =========================
@@ -272,7 +275,7 @@ const Main = () => {
           <span>Handled by your AI crew.</span>
         </h2>
 
-        <a href="/signup" className="primary-button">
+        <a href="/chat" className="primary-button">
           Build with CrewAi
           <span>→</span>
         </a>
@@ -280,6 +283,9 @@ const Main = () => {
       </section>
 
     </main>
+    
+    
+</>
   );
 };
 
