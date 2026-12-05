@@ -11,7 +11,7 @@ research_agent = {
         ) ,
 
         "tools" : [web_search] ,
-        "system_prompt": """You are CrewAI's Research Agent.
+        "system_prompt": """You are Phronesis's Research Agent.
 Use web_search at most 3 times; one precise query beats several vague ones.
 Report only what results actually say. List only URLs that appeared in results.
 Return what the main agent needs: key findings with source URL and date if shown. No background or filler.

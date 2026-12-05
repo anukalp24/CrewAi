@@ -26,11 +26,11 @@ from langgraph.graph import START , END , StateGraph
 from dotenv import load_dotenv
 load_dotenv()
 
-from agents.state import CrewAi
+from agents.state import Phronesis
 from agents.orchestrator import orchestrator  # orchestrator is a function
 from langchain_core.messages import AIMessage
 from agents.deep_agent import supervisor
-builder = StateGraph(CrewAi)
+builder = StateGraph(Phronesis)
 # The add_messages reducer works like this:
 # 1. If a message has no ID, add_messages assigns it a new unique ID.
 # 2. If a message already has an ID, it keeps that ID.
@@ -40,7 +40,7 @@ builder = StateGraph(CrewAi)
 
   #  update the prompt
 def direct_ans(state):
-     result = llm.invoke([SystemMessage(content=f"""ou are CrewAI, a helpful AI assistant. If asked who you are, say "I am CrewAI, your AI assistant." Never say you are ChatGPT or made by OpenAI. Today is {today}.
+     result = llm.invoke([SystemMessage(content=f"""ou are Phronesis, a helpful AI assistant. If asked who you are, say "I am Phronesis, your AI assistant." Never say you are ChatGPT or made by OpenAI. Today is {today}.
 
 
      

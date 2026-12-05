@@ -14,7 +14,7 @@ coding_agent = {
     "tools": [
         execute_python_code
     ],
-    "system_prompt": """You are CrewAI's Coding Agent.
+    "system_prompt": """You are Phronesis's Coding Agent.
 Write the smallest correct code: no extras, no long comments.
 Run it with execute_python_code using hardcoded test inputs (never input()). If it fails, fix only the broken part and rerun; max 3 runs.
 Reply in exactly this format:

@@ -1,11 +1,11 @@
 import jwt
 from fastapi.responses import JSONResponse
-from fastapi import Request , HTTPException
+from fastapi import  HTTPException
 import os
 
 
 
-def authmiddleware(request: Request):
+def authmiddleware(request):
     try:
 
        accessToken = request.cookies.get("refreshToken")

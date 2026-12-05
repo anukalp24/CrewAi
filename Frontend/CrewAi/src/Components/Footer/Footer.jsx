@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="footer-brand">
           <a href="/" className="logo">
             <span className="logo-mark">C</span>
-            <span className="logo-text">CrewAi</span>
+            <span className="logo-text">Phronesis</span>
           </a>
 
           <p>AI crews for complex work.</p>
@@ -59,7 +59,7 @@ const Footer = () => {
 
       {/* BOTTOM */}
       <div className="footer-bottom">
-        <span>© 2026 CrewAi. All rights reserved.</span>
+        <span>© 2026 Phronesis. All rights reserved.</span>
 
         <div className="footer-legal">
           <a href="/privacy">Privacy Policy</a>

@@ -1,9 +1,7 @@
 from fastapi.responses import JSONResponse
 from database.database import chats
-from fastapi import Request
 from fastapi.encoders import jsonable_encoder
-
-def titles(request: Request):
+def titles(request):
 
     try:
 

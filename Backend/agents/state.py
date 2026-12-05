@@ -7,6 +7,6 @@ from langgraph.graph.message import add_messages
 # add messages is a reducer which appends the new message into the old state
 
 # this is the state schema
-class CrewAi(TypedDict):
+class Phronesis(TypedDict):
     messages: Annotated[list[AnyMessage] , add_messages]
     routes: Literal["direct" , "deep_agent"] 

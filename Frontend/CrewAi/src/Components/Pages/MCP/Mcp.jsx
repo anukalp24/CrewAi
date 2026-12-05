@@ -1,115 +1,137 @@
 import React from "react";
-import "./Mcp.css"
+import "./MCP.css";
+
+const integrations = [
+  {
+    abbr: "GH",
+    category: "DEVELOPMENT",
+    title: "GitHub",
+    text: "Let your agents read repositories and work with your code.",
+  },
+  {
+    abbr: "FS",
+    category: "FILE MANAGEMENT",
+    title: "Filesystem",
+    text: "Give your agents access to your project files and folders.",
+  },
+  {
+    abbr: "DB",
+    category: "DATA SYSTEMS",
+    title: "Databases",
+    text: "Let your agents look up records and answer from real data.",
+  },
+  {
+    abbr: "+",
+    category: "YOUR ECOSYSTEM",
+    title: "Custom MCP Servers",
+    text: "Connect your own MCP server and your crew can use it too.",
+  },
+];
+
 const MCP = () => {
   return (
     <main className="mcp-page">
+      {/* =========================
+          HERO
+      ========================= */}
       <section className="mcp-hero">
-        <span className="page-eyebrow">MCP</span>
+        <span className="mcp-eyebrow">THE CONNECTED ECOSYSTEM</span>
 
         <h1>
-          Give your agents
-          <span> access to the tools they need.</span>
+          Great work doesn't happen
+          <br />
+          <span>in isolation.</span>
         </h1>
 
-        <p>
-          Connect Crewly agents to external tools, systems, and data through
-          the Model Context Protocol.
+        <p className="mcp-lead">
+          Connect Phronesis to your repositories, files, and databases through
+          MCP, so your agents can work where your work already lives.
         </p>
-      </section>
 
-      <section className="mcp-explanation">
-        <div className="section-label">
-          <span>01</span>
-          <span>TOOL CONNECTIVITY</span>
+        <div className="mcp-actions">
+          <a href="#mcp-integrations" className="mcp-btn mcp-btn-primary">
+            Explore integrations
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="/signup" className="mcp-btn mcp-btn-secondary">
+            Start building
+          </a>
         </div>
 
-        <div className="mcp-content">
+        {/* Hub and spoke visual */}
+        <div className="mcp-visual" aria-hidden="true">
+          <svg
+            className="mcp-lines"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            <line x1="14" y1="24" x2="50" y2="50" />
+            <line x1="86" y1="24" x2="50" y2="50" />
+            <line x1="14" y1="76" x2="50" y2="50" />
+            <line x1="86" y1="76" x2="50" y2="50" />
+          </svg>
+
+          <div className="mcp-hub">
+            <span className="mcp-hub-mark">✦</span>
+            <strong>Phronesis</strong>
+            <small>AGENT CREW</small>
+          </div>
+
+          <div className="mcp-node" style={{ left: "14%", top: "24%" }}>
+            <b>GH</b> GitHub
+          </div>
+          <div className="mcp-node" style={{ left: "86%", top: "24%" }}>
+            <b>FS</b> Files
+          </div>
+          <div className="mcp-node" style={{ left: "14%", top: "76%" }}>
+            <b>DB</b> Data
+          </div>
+          <div className="mcp-node" style={{ left: "86%", top: "76%" }}>
+            <b>+</b> More
+          </div>
+        </div>
+      </section>
+
+      {/* =========================
+          INTEGRATIONS
+      ========================= */}
+      <section id="mcp-integrations" className="mcp-section">
+        <div className="mcp-heading">
+          <span className="mcp-eyebrow">A CONNECTED WORKSPACE</span>
           <h2>
-            AI becomes more useful
+            Everything connected.
             <br />
-            when it can actually interact.
+            <span>Nothing working in isolation.</span>
           </h2>
+        </div>
 
-          <p>
-            MCP provides a standardized way for AI systems to discover and
-            interact with external tools and resources.
-          </p>
-
-          <p>
-            Crewly can use this layer to give specialized agents access to the
-            systems required to complete their tasks.
-          </p>
+        <div className="mcp-grid">
+          {integrations.map((item) => (
+            <article className="mcp-card" key={item.title}>
+              <div className="mcp-card-icon">{item.abbr}</div>
+              <span className="mcp-card-category">{item.category}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="mcp-tools">
-        <div className="section-label">
-          <span>02</span>
-          <span>CONNECTED TOOLS</span>
-        </div>
+      {/* =========================
+          FINAL CTA
+      ========================= */}
+      <section className="mcp-cta">
+        <h2>
+          Your tools are already powerful.
+          <br />
+          <span>Connect them.</span>
+        </h2>
 
-        <div className="mcp-tool-grid">
-          <article>
-            <div className="tool-icon">GH</div>
-            <span>DEVELOPMENT</span>
-            <h3>GitHub</h3>
-            <p>
-              Give coding agents access to repositories and development
-              workflows.
-            </p>
-          </article>
-
-          <article>
-            <div className="tool-icon">FS</div>
-            <span>FILES</span>
-            <h3>Filesystem</h3>
-            <p>
-              Allow agents to work with project files and local context.
-            </p>
-          </article>
-
-          <article>
-            <div className="tool-icon">DB</div>
-            <span>DATA</span>
-            <h3>Databases</h3>
-            <p>
-              Connect agents to structured data and application systems.
-            </p>
-          </article>
-
-          <article>
-            <div className="tool-icon">+</div>
-            <span>EXTENSIBLE</span>
-            <h3>Custom MCP Servers</h3>
-            <p>
-              Connect Crewly to tools built specifically for your workflow.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="mcp-flow">
-        <span className="page-eyebrow">THE CONNECTION</span>
-
-        <div className="mcp-flow-line">
-          <div>
-            <strong>Agent</strong>
-            <span>Needs a capability</span>
-          </div>
-
-          <div className="flow-arrow">→</div>
-
-          <div>
-            <strong>MCP</strong>
-            <span>Connects the capability</span>
-          </div>
-
-          <div className="flow-arrow">→</div>
-
-          <div>
-            <strong>Tool</strong>
-            <span>Performs the action</span>
-          </div>
+        <div className="mcp-actions">
+          <a href="/signup" className="mcp-btn mcp-btn-primary">
+            Start building
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
     </main>

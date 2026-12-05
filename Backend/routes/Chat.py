@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from fastapi.responses import JSONResponse
 
 from agents.graph import Chat_function
 from middleware.chat_title import title_decider , chat_title
@@ -29,5 +30,33 @@ def chat_route(request: Request , body: chat_title ):
     return Chat_function(body , titleMiddleware)
 # request contains question and chat id
 
+
+
+async def getchats_route(request: Request):
+     auth = authmiddleware(request)
+
+     chat_id = request.query_params.get("chat_id")
+     if not chat_id:
+      return JSONResponse(
+        status_code=400,
+        content={"message": "Chat ID is required"}
+     )
+
+     chat_id = request.query_params.get("chat_id")
+     verify = chats.find_one({
+     "chat_id" : chat_id})
+               
+         
+     if verify["owner"] != request.state.user["id"]:
+      raise HTTPException(status_code=403, detail="Access denied")
+
+    
+     return await getchats(request , chat_id)
+
+
+
+
+
+
 Chat.add_api_route("/chat" , chat_route , methods=["POST"])
-# Chat.add_api_route("/getchat" , )
+Chat.add_api_route("/getchats" , getchats_route , methods=["GET"])

@@ -114,7 +114,7 @@ if(req.ok){
 
           <div className="auth-brand">
             <span className="auth-brand-mark">✦</span>
-            <span>CrewAi</span>
+            <span>Phronesis</span>
           </div>
 
         </div>
@@ -140,7 +140,7 @@ if(req.ok){
 
               <h1>
                 Create your
-                <span> CrewAi account.</span>
+                <span> Phronesis account.</span>
               </h1>
 
             </div>
@@ -249,7 +249,7 @@ if(req.ok){
 
               <h1>
                 Log in to
-                <span> CrewAi.</span>
+                <span> Phronesis.</span>
               </h1>
 
             </div>
@@ -343,7 +343,7 @@ Log in
 
 
         <p className="auth-legal">
-          By continuing, you agree to CrewAi's{" "}
+          By continuing, you agree to Phronesis's{" "}
           <a href="/terms">Terms</a> and{" "}
           <a href="/privacy">Privacy Policy</a>.
         </p>

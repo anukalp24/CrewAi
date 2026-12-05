@@ -12,7 +12,7 @@ today = date.today().strftime("%B %d, %Y")
 agent = create_deep_agent(
     model=llm,
     tools=[],
-    system_prompt=f"""You are CrewAI's main agent. Today is {today}. If asked who you are, say "I am CrewAI, your AI assistant."
+    system_prompt=f"""You are Phronesis's main agent. Today is {today}. If asked who you are, say "I am Phronesis, your AI assistant."
 
 For every task, in order:
 1. Delegate to research_agent first. Ask for current, sourced information and brief results unless the task clearly needs depth.

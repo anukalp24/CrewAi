@@ -6,7 +6,7 @@ const About = () => {
   return (
     <main className="about-page">
       <section className="about-hero">
-        <span className="page-eyebrow">ABOUT CREWLY</span>
+        <span className="page-eyebrow">ABOUT PHRONESIS</span>
 
         <h1>
           Beyond AI conversations.
@@ -14,7 +14,7 @@ const About = () => {
         </h1>
 
         <p>
-          Crewly is an agentic AI platform built to turn complex objectives
+          Phronesis is an agentic AI platform built to turn complex objectives
           into coordinated workflows. It brings together intelligent agents,
           tools, memory, and knowledge to move beyond simple responses and
           toward meaningful execution.
@@ -41,7 +41,7 @@ const About = () => {
           </p>
 
           <p>
-            Crewly introduces a different way of working. Give it an
+            Phronesis introduces a different way of working. Give it an
             objective, and its orchestrator can break the task into smaller
             steps, delegate responsibilities to specialized agents,
             coordinate tool usage, and combine their results into a
@@ -50,7 +50,7 @@ const About = () => {
 
           <p>
             Instead of relying on a single AI model for every task,
-            Crewly brings multiple capabilities together through a
+            Phronesis brings multiple capabilities together through a
             coordinated agentic workflow.
           </p>
         </div>

@@ -87,7 +87,7 @@ async def signin(data: Signin):
 
         email_response = await brevo_client.transactional_emails.send_transac_email(
             sender=SendTransacEmailRequestSender(
-                name="CrewAi",
+                name="Phronesis",
                 email=os.getenv("SENDER_EMAIL")
             ),
             to=[

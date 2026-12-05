@@ -1,486 +1,372 @@
-/* ========================================
-   CREWLY — MCP PAGE
-======================================== */
+/* =========================================================
+   MCP page (all classes are prefixed with mcp- to avoid
+   clashing with other pages)
+========================================================= */
 
 .mcp-page {
-  min-height: 100vh;
-  padding: 110px 24px 140px;
+  --mcp-border: rgba(255, 255, 255, 0.08);
+  --mcp-card: linear-gradient(145deg, #111824, #0d131d);
+  --mcp-accent: #5b8cff;
+  --mcp-accent-soft: #8aa4ff;
+  --mcp-muted: #98a3b8;
 
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(75, 105, 210, 0.07),
-      transparent 34%
-    ),
-    #07090d;
-
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px) 60px;
   color: #f5f7fb;
+  font-family: "DM Sans", sans-serif;
 }
 
-/* ========================================
-   HERO
-======================================== */
+.mcp-page *,
+.mcp-page *::before,
+.mcp-page *::after {
+  box-sizing: border-box;
+}
+
+.mcp-page h1,
+.mcp-page h2,
+.mcp-page h3,
+.mcp-page p {
+  margin: 0;
+}
+
+.mcp-page h1,
+.mcp-page h2,
+.mcp-page h3 {
+  font-family: "Space Grotesk", sans-serif;
+  text-wrap: balance;
+}
+
+.mcp-page h1 span,
+.mcp-page h2 span {
+  color: #91a5d1;
+}
+
+.mcp-eyebrow {
+  display: inline-block;
+  color: var(--mcp-accent-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* ---------- Buttons ---------- */
+
+.mcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mcp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.mcp-btn:focus-visible {
+  outline: 2px solid var(--mcp-accent);
+  outline-offset: 3px;
+}
+
+.mcp-btn-primary {
+  background: linear-gradient(145deg, #dce5ff, #a9bdf5);
+  color: #101827;
+  box-shadow: 0 8px 24px rgba(105, 137, 224, 0.22);
+}
+
+.mcp-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(105, 137, 224, 0.32);
+}
+
+.mcp-btn-secondary {
+  border: 1px solid rgba(151, 169, 205, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  color: #e6ebf5;
+}
+
+.mcp-btn-secondary:hover {
+  border-color: rgba(126, 157, 255, 0.5);
+  background: rgba(126, 157, 255, 0.1);
+}
+
+/* ---------- Hero ---------- */
 
 .mcp-hero {
-  width: min(900px, 100%);
-  margin: 0 auto;
-
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(48px, 8vw, 90px) 0 20px;
   text-align: center;
 }
 
 .mcp-hero h1 {
   margin-top: 20px;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(48px, 7vw, 76px);
-  line-height: 1.02;
-
-  font-weight: 700;
-  letter-spacing: -0.06em;
-
-  color: #f5f7fb;
-}
-
-.mcp-hero h1 span {
-  display: block;
-  color: #737e8e;
-}
-
-.mcp-hero p {
-  max-width: 650px;
-
-  margin: 25px auto 0;
-
-  color: #7e8999;
-
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ========================================
-   EXPLANATION
-======================================== */
-
-.mcp-explanation {
-  width: min(1120px, 100%);
-  margin: 100px auto 0;
-
-  padding: 78px 0;
-
-  display: grid;
-  grid-template-columns: 190px 1fr;
-
-  gap: 70px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mcp-content {
-  max-width: 760px;
-}
-
-.mcp-content h2 {
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: clamp(36px, 5vw, 57px);
-  line-height: 1.04;
-
+  font-size: clamp(36px, 6vw, 64px);
   font-weight: 600;
-  letter-spacing: -0.055em;
-
-  color: #edf1f7;
+  letter-spacing: -2.2px;
+  line-height: 1.08;
 }
 
-.mcp-content p {
-  max-width: 680px;
-
-  margin-top: 22px;
-
-  color: #778293;
-
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ========================================
-   CONNECTED TOOLS
-======================================== */
-
-.mcp-tools {
-  width: min(1120px, 100%);
-  margin: 0 auto;
-
-  padding: 78px 0;
-
-  display: grid;
-  grid-template-columns: 190px 1fr;
-
-  gap: 70px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.mcp-tool-grid {
-  display: grid;
-
-  grid-template-columns: repeat(2, 1fr);
-
-  gap: 12px;
-}
-
-.mcp-tool-grid article {
-  position: relative;
-
-  min-height: 245px;
-
-  padding: 25px;
-
-  overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: 17px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.035),
-      rgba(255, 255, 255, 0.01)
-    );
-
-  transition:
-    transform 0.28s cubic-bezier(.2,.7,.2,1),
-    border-color 0.28s ease,
-    background 0.28s ease,
-    box-shadow 0.28s ease;
-}
-
-.mcp-tool-grid article::after {
-  content: "";
-
-  position: absolute;
-
-  width: 130px;
-  height: 130px;
-
-  right: -70px;
-  top: -70px;
-
-  border-radius: 50%;
-
-  background: rgba(91, 140, 255, 0.08);
-
-  filter: blur(38px);
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
-}
-
-.mcp-tool-grid article:hover {
-  transform: translateY(-5px);
-
-  border-color: rgba(91, 140, 255, 0.24);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(91, 140, 255, 0.05),
-      rgba(255, 255, 255, 0.012)
-    );
-
-  box-shadow:
-    0 18px 45px rgba(0, 0, 0, 0.2);
-}
-
-.mcp-tool-grid article:hover::after {
-  opacity: 1;
-}
-
-/* ========================================
-   TOOL ICON
-======================================== */
-
-.tool-icon {
-  width: 44px;
-  height: 44px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 11px;
-
-  background: rgba(255, 255, 255, 0.035);
-
-  color: #dce3ed;
-
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: 11px;
-  font-weight: 700;
-
-  letter-spacing: -0.02em;
-}
-
-/* ========================================
-   TOOL CONTENT
-======================================== */
-
-.mcp-tool-grid article > span {
-  display: block;
-
-  margin-top: 23px;
-
-  color: #626d7d;
-
-  font-size: 9px;
-  font-weight: 700;
-
-  letter-spacing: 0.14em;
-}
-
-.mcp-tool-grid h3 {
-  margin-top: 8px;
-
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: 20px;
-  line-height: 1.15;
-
-  font-weight: 600;
-  letter-spacing: -0.03em;
-
-  color: #e9edf3;
-}
-
-.mcp-tool-grid p {
-  max-width: 330px;
-
-  margin-top: 10px;
-
-  color: #737e8f;
-
-  font-size: 11px;
+.mcp-lead {
+  max-width: 600px;
+  margin: 22px 0 32px;
+  color: var(--mcp-muted);
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.7;
 }
 
-/* ========================================
-   CONNECTION FLOW
-======================================== */
-
-.mcp-flow {
-  width: min(1120px, 100%);
-
-  margin: 45px auto 0;
-
-  padding: 90px 0 20px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.mcp-hero .mcp-actions {
+  justify-content: center;
 }
 
-.mcp-flow-line {
-  margin-top: 55px;
+/* ---------- Hub and spoke visual ---------- */
 
+.mcp-visual {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 300px;
+  margin-top: 56px;
+}
+
+.mcp-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mcp-lines line {
+  stroke: rgba(138, 164, 255, 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  vector-effect: non-scaling-stroke;
+  animation: mcp-dash 1.6s linear infinite;
+}
+
+@keyframes mcp-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.mcp-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 28px;
+  border: 1px solid rgba(130, 158, 255, 0.35);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(87, 125, 235, 0.25), #0d131d);
+  box-shadow: 0 0 60px rgba(60, 100, 220, 0.25);
+  transform: translate(-50%, -50%);
+}
+
+.mcp-hub-mark {
+  color: #c5d3ff;
+  font-size: 22px;
+}
+
+.mcp-hub strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+}
+
+.mcp-hub small {
+  color: var(--mcp-accent-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.mcp-node {
+  position: absolute;
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  gap: 28px;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid var(--mcp-border);
+  border-radius: 999px;
+  background: #0d131d;
+  color: #dce3f0;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
 }
 
-.mcp-flow-line > div:not(.flow-arrow) {
-  min-width: 190px;
+.mcp-node b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(91, 140, 255, 0.18);
+  color: #b8c9ff;
+  font-size: 11px;
+}
 
-  padding: 25px;
+/* ---------- Integrations ---------- */
 
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: 15px;
+.mcp-section {
+  padding-top: clamp(48px, 7vw, 80px);
+}
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.035),
-      rgba(255, 255, 255, 0.01)
-    );
-
+.mcp-heading {
   text-align: center;
-
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
 }
 
-.mcp-flow-line > div:not(.flow-arrow):hover {
-  transform: translateY(-4px);
-
-  border-color: rgba(91, 140, 255, 0.22);
-
-  background: rgba(91, 140, 255, 0.035);
-}
-
-.mcp-flow-line strong {
-  display: block;
-
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: 18px;
+.mcp-heading h2,
+.mcp-cta h2 {
+  margin-top: 14px;
+  font-size: clamp(28px, 4vw, 44px);
   font-weight: 600;
-
-  letter-spacing: -0.025em;
-
-  color: #e9edf3;
+  letter-spacing: -1.4px;
+  line-height: 1.12;
 }
 
-.mcp-flow-line span {
-  display: block;
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
 
+.mcp-card {
+  padding: 26px;
+  border: 1px solid var(--mcp-border);
+  border-radius: 20px;
+  background: var(--mcp-card);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.mcp-card:hover {
+  border-color: rgba(119, 151, 255, 0.4);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+  transform: translateY(-4px);
+}
+
+.mcp-card-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(126, 157, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(91, 140, 255, 0.12);
+  color: #b8c9ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mcp-card-category {
+  color: #7a8596;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mcp-card h3 {
   margin-top: 8px;
-
-  color: #697486;
-
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
 }
 
-.flow-arrow {
-  color: #4d5868;
-
-  font-size: 20px;
-
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
+.mcp-card p {
+  margin-top: 10px;
+  color: var(--mcp-muted);
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-.mcp-flow-line:hover .flow-arrow {
-  color: #849dff;
+/* ---------- Final CTA ---------- */
+
+.mcp-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(56px, 8vw, 90px);
+  padding: clamp(36px, 5vw, 60px) 24px;
+  border: 1px solid rgba(119, 151, 255, 0.25);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(62, 91, 158, 0.28), transparent 65%),
+    #0b1019;
+  text-align: center;
 }
 
-/* ========================================
-   TABLET
-======================================== */
-
-@media (max-width: 850px) {
-  .mcp-page {
-    padding-top: 90px;
-  }
-
-  .mcp-explanation,
-  .mcp-tools {
-    grid-template-columns: 1fr;
-
-    gap: 35px;
-  }
-
-  .mcp-tool-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .mcp-flow-line {
-    gap: 14px;
-  }
-
-  .mcp-flow-line > div:not(.flow-arrow) {
-    min-width: 150px;
-  }
+.mcp-cta h2 {
+  margin: 0 0 28px;
 }
 
-/* ========================================
-   MOBILE
-======================================== */
+/* ---------- Responsive ---------- */
 
-@media (max-width: 600px) {
-  .mcp-page {
-    padding: 75px 16px 100px;
-  }
-
-  .mcp-hero h1 {
-    font-size: 44px;
-  }
-
-  .mcp-hero p {
-    font-size: 13px;
-  }
-
-  .mcp-explanation,
-  .mcp-tools {
-    width: 100%;
-
-    margin-top: 65px;
-    padding: 60px 0;
-  }
-
-  .mcp-content h2 {
-    font-size: 38px;
-  }
-
-  .mcp-content p {
-    font-size: 13px;
-  }
-
-  .mcp-tool-grid {
+@media (max-width: 720px) {
+  .mcp-grid {
     grid-template-columns: 1fr;
   }
 
-  .mcp-tool-grid article {
-    min-height: 220px;
+  .mcp-hero h1 br {
+    display: none;
   }
 
-  .mcp-flow {
-    margin-top: 20px;
-
-    padding-top: 65px;
+  .mcp-visual {
+    height: 270px;
+    margin-top: 44px;
   }
 
-  .mcp-flow-line {
-    margin-top: 40px;
+  .mcp-node {
+    padding: 7px 12px 7px 8px;
+    font-size: 12.5px;
+  }
 
+  .mcp-node b {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mcp-hub {
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .mcp-hero .mcp-actions {
     flex-direction: column;
-
-    gap: 12px;
-  }
-
-  .mcp-flow-line > div:not(.flow-arrow) {
     width: 100%;
   }
 
-  .flow-arrow {
-    transform: rotate(90deg);
+  .mcp-hero .mcp-btn {
+    width: 100%;
   }
 
-  .mcp-flow-line:hover .flow-arrow {
-    transform: rotate(90deg);
-  }
-}
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
-
-@media (max-width: 400px) {
-  .mcp-hero h1 {
-    font-size: 40px;
-  }
-
-  .mcp-content h2 {
-    font-size: 34px;
+  .mcp-card {
+    padding: 22px;
   }
 }
-
-/* ========================================
-   REDUCED MOTION
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .mcp-tool-grid article,
-  .mcp-flow-line > div:not(.flow-arrow),
-  .flow-arrow {
-    transition: none;
-  }
-
-  .mcp-tool-grid article:hover,
-  .mcp-flow-line > div:not(.flow-arrow):hover {
-    transform: none;
+  .mcp-page * {
+    animation: none !important;
+    transition: none !important;
   }
 }
